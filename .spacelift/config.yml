@@ -1,0 +1,4 @@
+version: 1
+
+# Module versions come from git tags, not from this file.
+# See gwdplayground/spacelift-admin for the tag-driven release policy.
