@@ -5,13 +5,15 @@ variable "family_name" {
 }
 
 variable "repo_name" {
-  type     = string
-  nullable = false
+  description = "Name of the ECR repository holding the container image"
+  type        = string
+  nullable    = false
 }
 
 variable "container_name" {
-  type     = string
-  nullable = false
+  description = "Name of the container within the task definition"
+  type        = string
+  nullable    = false
 }
 
 

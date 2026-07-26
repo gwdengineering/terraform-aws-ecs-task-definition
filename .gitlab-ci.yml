@@ -1,0 +1,6 @@
+# Pipeline defined once in the standards repository. See terraform/POLICY.md
+# there for what each check enforces and why.
+include:
+  - project: dalziel-engineering/reference/standards
+    ref: main
+    file: terraform/ci/module.gitlab-ci.yml
