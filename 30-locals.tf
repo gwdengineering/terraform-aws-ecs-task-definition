@@ -4,7 +4,7 @@ locals {
     region     = data.aws_region.current.region
   }
 
-  // -- Task Definition --------
+  # -- Task Definition --------
 
   ecr_url = format("%s.dkr.ecr.%s.amazonaws.com", local.aws.account_id, local.aws.region)
 
@@ -13,7 +13,7 @@ locals {
     region         = local.aws.region
   }
 
-  // -- Task Configuration --------
+  # -- Task Configuration --------
 
   template_values = merge(local.base_env_values, var.conf_values)
 
@@ -22,7 +22,7 @@ locals {
   task_defs = nonsensitive(yamldecode(templatefile(var.task_defs, local.template_values)))
 
 
-  // -- Baseline --------
+  # -- Baseline --------
 
   # These values are used for all task def versions, unless explicitly overridden.
 

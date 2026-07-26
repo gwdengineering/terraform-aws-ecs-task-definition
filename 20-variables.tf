@@ -16,7 +16,7 @@ variable "container_name" {
 
 
 variable "task_conf" {
-  description = "Absolute path to the task conf template file."
+  description = "Absolute path to the task conf template file"
   type        = string
 
   validation {
@@ -27,7 +27,7 @@ variable "task_conf" {
 }
 
 variable "task_defs" {
-  description = "Absolute path to task defs template file."
+  description = "Absolute path to task defs template file"
   type        = string
 
   validation {
@@ -38,7 +38,7 @@ variable "task_defs" {
 }
 
 variable "conf_values" {
-  description = "Additional key/value pair for templatefile() to render task templates."
+  description = "Additional key/value pair for templatefile() to render task templates"
   type        = map(any)
   default     = {}
   nullable    = false
@@ -46,7 +46,7 @@ variable "conf_values" {
 
 
 variable "task" {
-  description = "Task baseline configuration."
+  description = "Task baseline configuration"
 
   type = object({
     cpu             = optional(number, 256)
@@ -57,12 +57,6 @@ variable "task" {
 
     ecr_registry = optional(bool, true)
 
-    # db = optional(object({
-    #   table_name      = optional(string)
-    #   port            = optional(number, 5432)
-    #   max_pool_size   = optional(number, 100)
-    #   timeout         = optional(number, 120)
-    #   command_timeout = optional(number, 240)
     # }), {})
   })
 
