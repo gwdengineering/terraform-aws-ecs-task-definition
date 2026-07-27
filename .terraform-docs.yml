@@ -1,0 +1,81 @@
+# House terraform-docs configuration for a reusable Terraform/OpenTofu module.
+#
+# Copied verbatim into each module repository as .terraform-docs.yml. The
+# canonical copy lives in dalziel-engineering/reference/standards at
+# terraform/docs/.terraform-docs.yml; see terraform/DOCUMENTATION.md there for
+# which README sections this generates and which stay hand-written.
+#
+# Regenerate with:
+#
+#   terraform-docs .
+#
+# CI runs the same command with --output-check, so a README whose generated
+# block no longer matches the HCL fails the build.
+
+formatter: markdown table
+version: ">= 0.20.0"
+
+sections:
+  show:
+    - requirements
+    - providers
+    - modules
+    - inputs
+    - outputs
+
+# terraform-docs emits managed resources and data sources in a single table.
+# The house section order in terraform/DOCUMENTATION.md keeps them apart,
+# because a consumer reads "what does this create" and "what does this expect
+# to already exist" as different questions. Splitting on .Mode restores that.
+content: |-
+  {{ .Requirements }}
+
+  {{ .Providers }}
+
+  {{ .Modules }}
+  {{- $managed := list }}{{ $data := list }}
+  {{- range .Module.Resources }}
+  {{- if eq .Mode "managed" }}{{ $managed = append $managed . }}{{ else }}{{ $data = append $data . }}{{ end }}
+  {{- end }}
+
+  ## Resources
+
+  {{ if $managed }}{{ range $managed }}- [`{{ .Spec }}`]({{ .URL }})
+  {{ end }}{{ else }}This module creates no resources.
+  {{ end }}
+  ## Data Sources
+
+  {{ if $data }}{{ range $data }}- [`{{ .Spec }}`]({{ .URL }})
+  {{ end }}{{ else }}This module reads no data sources.
+  {{ end }}
+  {{ .Inputs }}
+
+  {{ .Outputs }}
+
+output:
+  file: README.md
+  mode: inject
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+    {{ .Content }}
+    <!-- END_TF_DOCS -->
+
+settings:
+  # Anchors add an <a name> tag to every identifier and an escaped link beside
+  # it. They make the source unreadable and the rendered tables noisy.
+  anchor: false
+  default: true
+  escape: false
+  # An absent section still gets a heading and an explicit sentence, so a
+  # reader can tell "none" from "not documented".
+  hide-empty: false
+  # Needed for multi-line object types and defaults. Without it terraform-docs
+  # collapses them onto one line and a nested object becomes unreadable.
+  html: true
+  indent: 2
+  # A reusable module commits no lock file, so there is nothing to read.
+  lockfile: false
+  read-comments: true
+  required: true
+  sensitive: true
+  type: true
