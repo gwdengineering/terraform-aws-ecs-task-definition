@@ -1,5 +1,39 @@
+# .gitignore for a reusable Terraform/OpenTofu module.
+#
+# Copied verbatim into each module repository. See terraform/FILE_LAYOUT.md and
+# terraform/SECURITY.md in dalziel-engineering/reference/standards for the rules
+# behind it. A root module takes root.gitignore instead; the difference is the
+# lock file.
+#
+# Patterns without a slash match at every depth, so an example or test directory
+# inside the module is covered without naming it.
+
+# Provider plugins and child modules fetched by init.
 .terraform/
+
+# A reusable module does not commit its lock file. The consuming root module
+# resolves providers; a lock file here would record only what suited this
+# module's own test run and has no authority over a consumer.
+.terraform.lock.hcl
+
+# Real values. terraform.tfvars.example holds placeholders and stays tracked.
 terraform.tfvars
+*.auto.tfvars
+
+# State, plans, and crash logs carry resource attributes and variable values,
+# including ones the module marked sensitive.
 *.tfstate
 *.tfstate.*
+*.tfplan
 crash.log
+crash.*.log
+
+# Local environment shims, which routinely hold credentials.
+.envrc
+
+# Terraform's override files are a local-only escape hatch. Committing one
+# changes behaviour for everyone with no sign of it in the numbered files.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
