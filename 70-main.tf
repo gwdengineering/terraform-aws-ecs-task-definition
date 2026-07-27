@@ -62,6 +62,7 @@ resource "aws_ecs_task_definition" "this" {
   }
 
   tags = {
+    Name          = var.family_name
     resource-type = "ecs-task-definition"
   }
 }
