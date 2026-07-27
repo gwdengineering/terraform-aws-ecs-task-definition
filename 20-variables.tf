@@ -58,8 +58,6 @@ variable "task" {
     role_aws_access = optional(string)
 
     ecr_registry = optional(bool, true)
-
-    # }), {})
   })
 
   default = {}
