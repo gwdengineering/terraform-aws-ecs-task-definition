@@ -21,22 +21,24 @@ variable "task_conf" {
   description = "Absolute path to the task conf template file"
   type        = string
 
+  nullable = false
+
   validation {
     condition     = fileexists(var.task_conf)
     error_message = "task_conf path does not exist."
   }
-  nullable = false
 }
 
 variable "task_defs" {
   description = "Absolute path to task defs template file"
   type        = string
 
+  nullable = false
+
   validation {
     condition     = fileexists(var.task_defs)
     error_message = "task_defs path does not exist."
   }
-  nullable = false
 }
 
 variable "conf_values" {
@@ -62,6 +64,8 @@ variable "task" {
 
   default = {}
 
+  nullable = false
+
   validation {
     condition     = contains([256, 512, 1024, 2048, 4096, 8192, 16384], var.task.cpu)
     error_message = "task.cpu must be one of 256, 512, 1024, 2048, 4096, 8192, 16384."
@@ -71,5 +75,4 @@ variable "task" {
     condition     = length(var.task.role_ecs_exec) > 0
     error_message = "task.role_ecs_exec must not be empty."
   }
-  nullable = false
 }

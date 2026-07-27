@@ -9,7 +9,7 @@ variant template says so.
 
 ```hcl
 module "checkout_task" {
-  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-ecs-task-definition.git?ref=v0.2.0"
+  source = "git::https://gitlab.com/dalziel-engineering/automation/iac/modules/aws-ecs-task-definition.git?ref=v0.2.1"
 
   family_name    = "checkout"
   repo_name      = "checkout-api"
